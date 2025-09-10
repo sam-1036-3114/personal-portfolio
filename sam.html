@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G. Sambasivarao | Personal Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark Gray Background */
+            color: #E5E7EB; /* Light Gray Text */
+        }
+        .accent-color {
+            color: #FDE047; /* Lemon Yellow Accent */
+        }
+        .accent-bg {
+            background-color: #FDE047;
+        }
+        .accent-border {
+            border-color: #FDE047;
+        }
+        .section-home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #FDE047; /* Lemon Yellow Accent */
+            transition: width 0.3s;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .card {
+            background-color: #1F2937; /* Lighter Gray */
+            border: 1px solid #374151; /* Border Color */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(253, 224, 71, 0.1);
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+    </style>
+</head>
+<body class="w-full">
+    <!-- Header -->
+    <header id="header" class="bg-[#111827]/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-2xl font-bold text-white">Sam.</a>
+                </div>
+                <div class="hidden md:block">
+                    <nav class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-[#E5E7EB] hover:text-[#FDE047]">Home</a>
+                        <a href="#about" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-[#E5E7EB] hover:text-[#FDE047]">About</a>
+                        <a href="#internships" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-[#E5E7EB] hover:text-[#FDE047]">Internships</a>
+                        <a href="#projects" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-[#E5E7EB] hover:text-[#FDE047]">Projects</a>
+                        <a href="#achievements" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-[#E5E7EB] hover:text-[#FDE047]">Achievements</a>
+                        <a href="#contact" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-[#E5E7EB] hover:text-[#FDE047]">Contact</a>
+                    </nav>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-[#1F2937] focus:outline-none">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block mobile-nav-link px-3 py-2 rounded-md text-base font-medium text-[#E5E7EB] hover:text-[#111827] hover:bg-[#FDE047]">Home</a>
+                <a href="#about" class="block mobile-nav-link px-3 py-2 rounded-md text-base font-medium text-[#E5E7EB] hover:text-[#111827] hover:bg-[#FDE047]">About</a>
+                <a href="#internships" class="block mobile-nav-link px-3 py-2 rounded-md text-base font-medium text-[#E5E7EB] hover:text-[#111827] hover:bg-[#FDE047]">Internships</a>
+                <a href="#projects" class="block mobile-nav-link px-3 py-2 rounded-md text-base font-medium text-[#E5E7EB] hover:text-[#111827] hover:bg-[#FDE047]">Projects</a>
+                <a href="#achievements" class="block mobile-nav-link px-3 py-2 rounded-md text-base font-medium text-[#E5E7EB] hover:text-[#111827] hover:bg-[#FDE047]">Achievements</a>
+                <a href="#contact" class="block mobile-nav-link px-3 py-2 rounded-md text-base font-medium text-[#E5E7EB] hover:text-[#111827] hover:bg-[#FDE047]">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Home Section -->
+        <section id="home" class="section-home overflow-hidden pt-16">
+            <div class="relative w-full max-w-5xl mx-auto flex items-center justify-between flex-col md:flex-row text-center md:text-left">
+                <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#FDE047]/5 rounded-full filter blur-3xl opacity-50 animate-blob"></div>
+                <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-[#FDE047]/5 rounded-full filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+
+                <div class="z-10 md:w-3/5">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-4">
+                        Hi, I'm <span class="accent-color whitespace-nowrap">G. Sambasivarao</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-[#D1D5DB] mb-8">
+                        AI & Machine Learning Student • Full-Stack Developer
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#projects" class="accent-bg text-[#111827] font-bold py-3 px-6 rounded-md transition-all duration-300 hover:brightness-90">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="bg-[#1F2937] hover:bg-[#374151] text-white font-bold py-3 px-6 rounded-md transition-all duration-300">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="z-10 mt-12 md:mt-0 md:w-2/5 flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                         <div class="absolute inset-0 accent-bg rounded-full filter blur-2xl opacity-50"></div>
+                         <img src="image.jpg" alt="G. Sambasivarao" class="relative w-full h-full object-cover rounded-full border-4 border-[#374151]">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">About Me</h2>
+                <div class="grid md:grid-cols-5 gap-10">
+                    <div class="md:col-span-3">
+                        <p class="text-[#D1D5DB] leading-relaxed">
+                           I am G. Sambasivarao (Sam), a B.Tech AI & ML student at KKR & KSR Institute of Technology & Sciences, Guntur, passionate about AI, ML, and Full-Stack Development. My journey blends technical innovation, social impact, and continuous learning. From building AI models for agriculture to developing social-good platforms and serving communities through MAD NGO, I aim to create solutions that empower people and transform lives.
+                        </p>
+                         <blockquote class="mt-4 border-l-4 accent-border pl-4 text-[#D1D5DB] italic">
+                            “Never give up, always try to do the best.”
+                        </blockquote>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-4 mt-8">Career Objective</h3>
+                        <p class="text-[#D1D5DB] leading-relaxed">
+                            To leverage my AI/ML expertise, web development skills, and problem-solving mindset to build impactful solutions aligned with SDGs and contribute to both technological innovation and social transformation.
+                        </p>
+
+                        <h3 class="text-2xl font-bold text-white mb-4 mt-8">Volunteering</h3>
+                        <div class="relative border-l-2 border-[#374151] pl-6">
+                            <div class="absolute w-4 h-4 accent-bg rounded-full -left-2 mt-1.5"></div>
+                            <p class="font-semibold text-white">Member at Make A Difference (MAD)</p>
+                             <p class="mt-2 text-[#D1D5DB] text-sm">I am proud to be part of MAD, a youth-driven non-profit working to ensure children in shelter homes receive quality education, mentorship, and emotional support. My focus is on mentoring underprivileged children, helping them dream big and achieve holistic growth.</p>
+                             <button id="mad-modal-button" class="mt-4 bg-[#FDE047]/10 hover:bg-[#FDE047]/20 accent-color font-bold py-2 px-4 rounded-md text-sm">
+                                My MAD Journey
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                         <h3 class="text-2xl font-bold text-white mb-4">Technical Skills</h3>
+                         <div class="flex flex-wrap gap-2 mb-6">
+                             <span class="skill-tag">Python</span><span class="skill-tag">Java</span><span class="skill-tag">C</span><span class="skill-tag">JavaScript</span>
+                             <span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span><span class="skill-tag">Flutter</span>
+                             <span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span><span class="skill-tag">GenAI</span>
+                             <span class="skill-tag">MySQL</span><span class="skill-tag">Git/GitHub</span><span class="skill-tag">Arduino</span>
+                         </div>
+                         <h3 class="text-2xl font-bold text-white mb-4">Soft Skills</h3>
+                         <div class="flex flex-wrap gap-2">
+                             <span class="skill-tag">Communicator</span><span class="skill-tag">Team Player</span>
+                             <span class="skill-tag">Listener</span><span class="skill-tag">Collaborator</span>
+                             <span class="skill-tag">Problem Solver</span><span class="skill-tag">Resilient</span>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internships Section -->
+        <section id="internships" class="section bg-[#1F2937]/50 rounded-lg">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">Internships</h2>
+                <div class="relative border-l-2 border-[#374151] pl-10">
+                    <div class="mb-10">
+                        <div class="absolute w-6 h-6 accent-bg rounded-full -left-3 mt-1.5 border-4 border-[#111827]"></div>
+                        <p class="font-semibold text-white text-lg">Generative AI Intern</p>
+                        <p class="text-sm text-[#D1D5DB]">Syncronota Technologies</p>
+                        <p class="text-sm text-slate-500">Apr 2025 – Present</p>
+                    </div>
+                    <div class="mb-10">
+                        <div class="absolute w-6 h-6 accent-bg rounded-full -left-3 mt-1.5 border-4 border-[#111827]"></div>
+                        <p class="font-semibold text-white text-lg">Web Development Intern</p>
+                        <p class="text-sm text-[#D1D5DB]">Prodigy Infotech</p>
+                        <p class="text-sm text-slate-500">Mar 2025 – Apr 2025</p>
+                    </div>
+                    <div class="mb-10">
+                        <div class="absolute w-6 h-6 accent-bg rounded-full -left-3 mt-1.5 border-4 border-[#111827]"></div>
+                        <p class="font-semibold text-white text-lg">Full Stack Development Intern</p>
+                        <p class="text-sm text-[#D1D5DB]">EduSkills (Virtual)</p>
+                    </div>
+                    <div class="mb-10">
+                        <div class="absolute w-6 h-6 accent-bg rounded-full -left-3 mt-1.5 border-4 border-[#111827]"></div>
+                        <p class="font-semibold text-white text-lg">ChatGPT & Prompt Engineering Intern</p>
+                        <p class="text-sm text-[#D1D5DB]">BlackBuks</p>
+                    </div>
+                    <div>
+                        <div class="absolute w-6 h-6 accent-bg rounded-full -left-3 mt-1.5 border-4 border-[#111827]"></div>
+                        <p class="font-semibold text-white text-lg">AI & Cloud Virtual Intern</p>
+                        <p class="text-sm text-[#D1D5DB]">Microsoft AI Azure by Edunet Foundation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">Projects</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6">
+                       <i data-feather="users" class="w-8 h-8 accent-color mb-4"></i>
+                       <h3 class="text-xl font-bold text-white">Virtual Volunteering Platform</h3>
+                       <p class="text-[#D1D5DB] text-sm mt-2">Team Lead for a platform connecting student volunteers with NGOs. Handled design thinking, problem statement, and prototyping.</p>
+                    </div>
+                    <div class="card p-6">
+                       <i data-feather="wind" class="w-8 h-8 accent-color mb-4"></i>
+                       <h3 class="text-xl font-bold text-white">AgroSense – AI Crop Disease Detection</h3>
+                       <p class="text-[#D1D5DB] text-sm mt-2">Developed a MobileNetV2 deep learning model for real-time plant disease detection using Python, TensorFlow, and Keras.</p>
+                    </div>
+                    <div class="card p-6">
+                       <i data-feather="radio" class="w-8 h-8 accent-color mb-4"></i>
+                       <h3 class="text-xl font-bold text-white">Smart Blind Stick (IoT)</h3>
+                       <p class="text-[#D1D5DB] text-sm mt-2">Built an Arduino-based assistive device with ultrasonic obstacle detection, buzzer, and phone alerts for the visually impaired.</p>
+                    </div>
+                     <div class="card p-6">
+                       <i data-feather="lock" class="w-8 h-8 accent-color mb-4"></i>
+                       <h3 class="text-xl font-bold text-white">Secure Medical Data Steganography</h3>
+                       <p class="text-[#D1D5DB] text-sm mt-2">Implemented LSB techniques to hide medical records inside images for secure data transmission.</p>
+                    </div>
+                    <div class="card p-6">
+                       <i data-feather="coffee" class="w-8 h-8 accent-color mb-4"></i>
+                       <h3 class="text-xl font-bold text-white">Web & Mobile Apps</h3>
+                       <p class="text-[#D1D5DB] text-sm mt-2">Created a coffee shop ordering system, a Lost & Found platform, and forms with validation using Flutter & React.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="section">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">Achievements & Recognition</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card rounded-lg p-6 flex items-center gap-4">
+                        <i data-feather="award" class="w-10 h-10 accent-color"></i>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Hackathon Winner (GenAI)</h3>
+                            <p class="text-[#D1D5DB] text-sm">Won the GenAI Hackathon with our AI-powered Email Generator.</p>
+                        </div>
+                    </div>
+                    <div class="card rounded-lg p-6 flex items-center gap-4">
+                         <i data-feather="award" class="w-10 h-10 accent-color"></i>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Ideathon Winner</h3>
+                            <p class="text-[#D1D5DB] text-sm">Secured first place in the Ideathon with our 'Signal Safe' emergency app.</p>
+                        </div>
+                    </div>
+                     <div class="card rounded-lg p-6 flex items-center gap-4">
+                        <i data-feather="star" class="w-10 h-10 accent-color"></i>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Academic Excellence</h3>
+                            <p class="text-[#D1D5DB] text-sm">Maintaining a consistent CGPA of 8.5 in B.Tech (AI & ML).</p>
+                        </div>
+                    </div>
+                     <div class="card rounded-lg p-6 flex items-center gap-4">
+                        <i data-feather="check-circle" class="w-10 h-10 accent-color"></i>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Impactful Projects</h3>
+                            <p class="text-[#D1D5DB] text-sm">Successfully completed multiple projects blending technical innovation with social impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Contact</h2>
+                <p class="text-[#D1D5DB] mb-8">Have a project in mind or just want to say hello? My inbox is always open.</p>
+                <form action="mailto:sambasivaraogandikota052@gmail.com" method="post" enctype="text/plain" class="space-y-6">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <input type="text" name="name" placeholder="Your full name" class="w-full bg-[#1F2937] border border-[#374151] rounded-md px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#FDE047]" required>
+                        <input type="email" name="email" placeholder="Your email address" class="w-full bg-[#1F2937] border border-[#374151] rounded-md px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#FDE047]" required>
+                    </div>
+                    <div>
+                        <textarea name="message" rows="4" placeholder="Your message..." class="w-full bg-[#1F2937] border border-[#374151] rounded-md px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#FDE047]" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full accent-bg text-[#111827] font-bold py-3 px-6 rounded-md transition-all duration-300 hover:brightness-90">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-[#111827] border-t border-[#374151]">
+        <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-[#D1D5DB]">
+             <div class="flex justify-center items-center space-x-6 mb-4">
+                <a href="https://github.com/sam-1036-3114" target="_blank" class="text-[#D1D5DB] hover:text-[#FDE047]">
+                    <i data-feather="github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sambasivarao-gandikota" target="_blank" class="text-[#D1D5DB] hover:text-[#FDE047]">
+                    <i data-feather="linkedin"></i>
+                </a>
+                 <a href="mailto:sambasivaraogandikota052@gmail.com" class="text-[#D1D5DB] hover:text-[#FDE047]">
+                    <i data-feather="mail"></i>
+                </a>
+             </div>
+            <p class="text-sm">Guntur, Andhra Pradesh, India</p>
+            <p class="text-xs mt-2">&copy; 2025 G. Sambasivarao. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MAD Journey Modal -->
+    <div id="mad-modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center">
+        <div class="modal-overlay absolute w-full h-full bg-[#111827] opacity-90"></div>
+        <div class="modal-container bg-[#1F2937] w-11/12 md:max-w-2xl mx-auto rounded-lg shadow-lg z-50 overflow-y-auto" style="max-height: 90vh;">
+            <div class="modal-content py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3">
+                    <p class="text-2xl font-bold text-white">My MAD Journey</p>
+                    <button id="mad-modal-close" class="modal-close cursor-pointer z-50">
+                        <i data-feather="x" class="text-[#D1D5DB] hover:text-white"></i>
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <h3 class="text-lg font-semibold text-white mb-2">Poem from My Induction</h3>
+                    <div class="bg-[#111827] p-6 rounded-lg border border-[#374151] h-full">
+                        <blockquote class="text-[#D1D5DB] italic text-center leading-loose">
+                            "You are the hope they are waiting for,<br>
+                            The voice that breaks the silence,<br>
+                            The hand that lifts them up,<br>
+                            The dream that keeps them going.<br><br>
+                            Together, we make a difference,<br>
+                            Together, we rewrite futures,<br>
+                            Together, we stand for every child’s right<br>
+                            To learn, to grow, to shine."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        feather.replace();
+        
+        // Custom styles for skills
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .skill-tag {
+                background-color: #374151;
+                color: #E5E7EB;
+                padding: 0.25rem 0.75rem; border-radius: 9999px;
+                font-size: 0.8rem; font-weight: 500;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Mobile Menu
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Sticky Header
+        const header = document.getElementById('header');
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > 80) {
+                 header.classList.add('shadow-lg');
+            } else {
+                 header.classList.remove('shadow-lg');
+            }
+            header.style.top = (scrollTop > lastScrollTop && scrollTop > 80) ? '-100%' : '0';
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Active Nav Link on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.hidden.md\\:block nav a');
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            sections.forEach(section => {
+                if (pageYOffset >= section.offsetTop - 80) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // MAD Modal Logic
+        const madModal = document.getElementById('mad-modal');
+        const madModalButton = document.getElementById('mad-modal-button');
+        const madModalClose = document.getElementById('mad-modal-close');
+        
+        function toggleModal() {
+            madModal.classList.toggle('opacity-0');
+            madModal.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+        }
+
+        madModalButton.addEventListener('click', toggleModal);
+        madModalClose.addEventListener('click', toggleModal);
+        madModal.querySelector('.modal-overlay').addEventListener('click', toggleModal);
+
+    </script>
+</body>
+</html>
+
